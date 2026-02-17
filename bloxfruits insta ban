@@ -1,0 +1,261 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local StarterGui = game:GetService("StarterGui")
+local UserInputService = game:GetService("UserInputService")
+
+-- ============================================================
+-- WHITELIST
+-- ============================================================
+local WHITELIST = {
+    "abdullahrahim",       -- replace/add your usernames here
+}
+
+local function isWhitelisted(name)
+    local lower = name:lower()
+    for _, v in ipairs(WHITELIST) do
+        if v:lower() == lower then return true end
+    end
+    return false
+end
+
+if not isWhitelisted(player.Name) then
+    local kickGui = Instance.new("ScreenGui")
+    kickGui.Name = "KickGui"
+    kickGui.ResetOnSpawn = false
+    kickGui.Parent = player:WaitForChild("PlayerGui")
+
+    local bg = Instance.new("Frame", kickGui)
+    bg.Size = UDim2.new(1, 0, 1, 0)
+    bg.BackgroundColor3 = Color3.fromRGB(2, 4, 8)
+    bg.BorderSizePixel = 0
+    bg.ZIndex = 999
+
+    local box = Instance.new("Frame", bg)
+    box.Size = UDim2.new(0, 420, 0, 180)
+    box.Position = UDim2.new(0.5, -210, 0.5, -90)
+    box.BackgroundColor3 = Color3.fromRGB(6, 12, 20)
+    box.BorderSizePixel = 0
+    box.ZIndex = 1000
+    Instance.new("UICorner", box).CornerRadius = UDim.new(0, 16)
+
+    local stroke = Instance.new("UIStroke", box)
+    stroke.Color = Color3.fromRGB(239, 68, 68)
+    stroke.Thickness = 2
+
+    local icon = Instance.new("TextLabel", box)
+    icon.Size = UDim2.new(1, 0, 0, 50)
+    icon.Position = UDim2.new(0, 0, 0, 18)
+    icon.BackgroundTransparency = 1
+    icon.Text = "⛔"
+    icon.TextSize = 36
+    icon.Font = Enum.Font.GothamBold
+    icon.ZIndex = 1001
+
+    local title = Instance.new("TextLabel", box)
+    title.Size = UDim2.new(1, 0, 0, 30)
+    title.Position = UDim2.new(0, 0, 0, 68)
+    title.BackgroundTransparency = 1
+    title.Text = "NOT WHITELISTED"
+    title.TextColor3 = Color3.fromRGB(239, 68, 68)
+    title.Font = Enum.Font.GothamBlack
+    title.TextSize = 22
+    title.TextXAlignment = Enum.TextXAlignment.Center
+    title.ZIndex = 1001
+
+    local sub = Instance.new("TextLabel", box)
+    sub.Size = UDim2.new(1, -40, 0, 24)
+    sub.Position = UDim2.new(0, 20, 0, 104)
+    sub.BackgroundTransparency = 1
+    sub.Text = "You are not authorized to use this script."
+    sub.TextColor3 = Color3.fromRGB(180, 180, 180)
+    sub.Font = Enum.Font.Gotham
+    sub.TextSize = 14
+    sub.TextXAlignment = Enum.TextXAlignment.Center
+    sub.ZIndex = 1001
+
+    local user = Instance.new("TextLabel", box)
+    user.Size = UDim2.new(1, -40, 0, 20)
+    user.Position = UDim2.new(0, 20, 0, 134)
+    user.BackgroundTransparency = 1
+    user.Text = "User: " .. player.Name
+    user.TextColor3 = Color3.fromRGB(100, 150, 200)
+    user.Font = Enum.Font.GothamBold
+    user.TextSize = 13
+    user.TextXAlignment = Enum.TextXAlignment.Center
+    user.ZIndex = 1001
+
+    task.wait(3)
+    player:Kick("⛔ Not Whitelisted | You are not authorized to use TUUUSAS AUTO TP.")
+    return
+end
+
+-- ============================================================
+-- Main Script (whitelisted users only below)
+-- ============================================================
+
+local backpack = player:WaitForChild("Backpack")
+local char = player.Character or player.CharacterAdded:Wait()
+local humanoid = char:WaitForChild("Humanoid")
+local hrp = char:WaitForChild("HumanoidRootPart")
+
+-- =========================
+-- Modern Blue Glow GUI
+-- =========================
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "VonsTeleport"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Main Frame
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 240, 0, 230)
+Frame.Position = UDim2.new(0.5, -120, 0.5, -115)
+Frame.BackgroundColor3 = Color3.fromRGB(10, 20, 45)
+Frame.BorderSizePixel = 0
+Frame.Active = true
+Frame.Draggable = true
+Frame.Parent = ScreenGui
+Instance.new("UICorner", Frame).CornerRadius = UDim.new(0, 18)
+
+-- Blue Outline
+local Stroke = Instance.new("UIStroke")
+Stroke.Color = Color3.fromRGB(0, 170, 255)
+Stroke.Thickness = 2
+Stroke.Parent = Frame
+
+-- Glow Effect
+local Glow = Instance.new("ImageLabel")
+Glow.Size = UDim2.new(1, 40, 1, 40)
+Glow.Position = UDim2.new(0.5, 0, 0.5, 0)
+Glow.AnchorPoint = Vector2.new(0.5, 0.5)
+Glow.BackgroundTransparency = 1
+Glow.Image = "rbxassetid://5028857084"
+Glow.ImageColor3 = Color3.fromRGB(0,170,255)
+Glow.ImageTransparency = 0.6
+Glow.ScaleType = Enum.ScaleType.Slice
+Glow.SliceCenter = Rect.new(24,24,276,276)
+Glow.ZIndex = 0
+Glow.Parent = Frame
+
+Frame.ZIndex = 1
+
+-- Title
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, -20, 0, 40)
+Title.Position = UDim2.new(0, 10, 0, 10)
+Title.BackgroundTransparency = 1
+Title.Text = "TUUUSAS AUTO TP"
+Title.TextColor3 = Color3.fromRGB(0, 200, 255)
+Title.Font = Enum.Font.GothamBold
+Title.TextSize = 20
+Title.TextXAlignment = Enum.TextXAlignment.Center
+Title.Parent = Frame
+
+-- Teleport Button
+local TeleportButton = Instance.new("TextButton")
+TeleportButton.Size = UDim2.new(0, 200, 0, 50)
+TeleportButton.Position = UDim2.new(0.5, -100, 0, 65)
+TeleportButton.Text = "Teleport"
+TeleportButton.Font = Enum.Font.GothamBold
+TeleportButton.TextSize = 16
+TeleportButton.TextColor3 = Color3.fromRGB(255,255,255)
+TeleportButton.BackgroundColor3 = Color3.fromRGB(0, 110, 200)
+TeleportButton.BorderSizePixel = 0
+TeleportButton.Parent = Frame
+Instance.new("UICorner", TeleportButton).CornerRadius = UDim.new(0, 12)
+
+local TeleportStroke = Instance.new("UIStroke")
+TeleportStroke.Color = Color3.fromRGB(0, 200, 255)
+TeleportStroke.Thickness = 1.5
+TeleportStroke.Parent = TeleportButton
+
+-- Keybind Button
+local KeybindButton = Instance.new("TextButton")
+KeybindButton.Size = UDim2.new(0, 200, 0, 50)
+KeybindButton.Position = UDim2.new(0.5, -100, 0, 130)
+KeybindButton.Text = "Keybind: [F]"
+KeybindButton.Font = Enum.Font.GothamBold
+KeybindButton.TextSize = 16
+KeybindButton.TextColor3 = Color3.fromRGB(255,255,255)
+KeybindButton.BackgroundColor3 = Color3.fromRGB(0, 110, 200)
+KeybindButton.BorderSizePixel = 0
+KeybindButton.Parent = Frame
+Instance.new("UICorner", KeybindButton).CornerRadius = UDim.new(0, 12)
+
+local KeybindStroke = Instance.new("UIStroke")
+KeybindStroke.Color = Color3.fromRGB(0, 200, 255)
+KeybindStroke.Thickness = 1.5
+KeybindStroke.Parent = KeybindButton
+
+-- =========================
+-- Teleport Logic
+-- =========================
+
+local spots = {
+    CFrame.new(-402.18, -6.34, 131.83) * CFrame.Angles(0, math.rad(-20.08), 0),
+    CFrame.new(-416.66, -6.34, -2.05) * CFrame.Angles(0, math.rad(-62.89), 0),
+    CFrame.new(-329.37, -4.68, 18.12) * CFrame.Angles(0, math.rad(-30.53), 0),
+}
+
+local REQUIRED_TOOL = "Flying Carpet"
+local teleportKey = Enum.KeyCode.F
+local waitingForKey = false
+local lastStealer = nil
+
+local function equipFlyingCarpet()
+    local tool = char:FindFirstChild(REQUIRED_TOOL) or backpack:FindFirstChild(REQUIRED_TOOL)
+    if not tool then
+        warn("Flying Carpet not found!")
+        return false
+    end
+    humanoid:EquipTool(tool)
+    while char:FindFirstChildOfClass("Tool") ~= tool do task.wait() end
+    return true
+end
+
+local function block(plr)
+    if not plr or plr == player then return end
+    pcall(function()
+        StarterGui:SetCore("PromptBlockPlayer", plr)
+    end)
+end
+
+local function teleportAll()
+    if not equipFlyingCarpet() then return end
+
+    for _, plr in ipairs(Players:GetPlayers()) do
+        if plr ~= player then
+            lastStealer = plr
+            break
+        end
+    end
+
+    for _, spot in ipairs(spots) do
+        hrp.CFrame = spot
+        task.wait(0.12)
+    end
+
+    if lastStealer then
+        block(lastStealer)
+    end
+end
+
+TeleportButton.MouseButton1Click:Connect(teleportAll)
+
+KeybindButton.MouseButton1Click:Connect(function()
+    KeybindButton.Text = "Press a key..."
+    waitingForKey = true
+end)
+
+UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
+    if gameProcessedEvent then return end
+
+    if waitingForKey and input.UserInputType == Enum.UserInputType.Keyboard then
+        teleportKey = input.KeyCode
+        KeybindButton.Text = "Keybind: [" .. teleportKey.Name .. "]"
+        waitingForKey = false
+    elseif input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == teleportKey then
+        teleportAll()
+    end
+end)
